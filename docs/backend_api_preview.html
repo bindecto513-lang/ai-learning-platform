@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Backend REST API Dashboard - Byte CPP</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0f172a; color: #f8fafc; padding: 32px; }
+    .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 20px; margin-bottom: 24px; }
+    .title-box h1 { font-size: 24px; color: #38bdf8; display: flex; align-items: center; gap: 10px; }
+    .badge { background: #10b981; color: white; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+    .meta { font-size: 14px; color: #94a3b8; margin-top: 6px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+    .card h3 { font-size: 16px; margin-bottom: 14px; color: #e2e8f0; display: flex; align-items: center; gap: 8px; }
+    .method-get { background: #0284c7; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+    .method-post { background: #16a34a; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+    .method-put { background: #d97706; color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+    .api-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: #0f172a; border-radius: 6px; margin-bottom: 8px; font-size: 13px; }
+    .api-endpoint { font-family: monospace; color: #f1f5f9; }
+    .api-desc { color: #94a3b8; font-size: 12px; }
+    .code-box { background: #020617; border-radius: 8px; padding: 14px; font-family: monospace; font-size: 12px; color: #a5f3fc; overflow-x: auto; max-height: 220px; line-height: 1.5; }
+    .env-tag { display: inline-block; background: #334155; color: #cbd5e1; padding: 3px 8px; border-radius: 4px; font-size: 12px; margin-right: 6px; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title-box">
+      <h1>🚀 Node.js / Express REST API Server</h1>
+      <p class="meta">Server URL: <strong>http://localhost:5000</strong> &nbsp;|&nbsp; Môi trường: <strong>Node.js v24.22.1 + Express 4.21.2</strong> &nbsp;|&nbsp; Bảo mật: <strong>Helmet + CORS + Rate Limiter</strong></p>
+    </div>
+    <span class="badge">● SERVER ACTIVE (PORT 5000)</span>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>📡 Danh Sách API Endpoints Trọng Tâm</h3>
+      <div class="api-item">
+        <div><span class="method-get">GET</span> <span class="api-endpoint">/api/health</span></div>
+        <span class="api-desc">Kiểm tra trạng thái server</span>
+      </div>
+      <div class="api-item">
+        <div><span class="method-post">POST</span> <span class="api-endpoint">/api/auth/login</span></div>
+        <span class="api-desc">Xác thực đăng nhập & cấp JWT Token</span>
+      </div>
+      <div class="api-item">
+        <div><span class="method-get">GET</span> <span class="api-endpoint">/api/chapters</span></div>
+        <span class="api-desc">Danh sách 7 chương học lập trình C++</span>
+      </div>
+      <div class="api-item">
+        <div><span class="method-get">GET</span> <span class="api-endpoint">/api/chapters/:id/lessons</span></div>
+        <span class="api-desc">Chi tiết 52 bài học và nội dung markdown</span>
+      </div>
+      <div class="api-item">
+        <div><span class="method-post">POST</span> <span class="api-endpoint">/api/quiz/submit</span></div>
+        <span class="api-desc">Nộp bài thi & chấm điểm tự động</span>
+      </div>
+      <div class="api-item">
+        <div><span class="method-get">GET</span> <span class="api-endpoint">/api/progress</span></div>
+        <span class="api-desc">Tính toán tiến độ học tập sinh viên</span>
+      </div>
+      <div class="api-item">
+        <div><span class="method-post">POST</span> <span class="api-endpoint">/api/ai/ask</span></div>
+        <span class="api-desc">AI Tutor (NVIDIA Nemotron 120B) trả lời C++</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>⚡ Kết Quả Thực Tế Gọi API (/api/chapters)</h3>
+      <div class="code-box">
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: http://localhost:5173
+
+[
+  {
+    "chapter_id": 1,
+    "title": "Tổng quan ngôn ngữ C++",
+    "description": "Giới thiệu C++, chương trình đầu tiên, biến, kiểu dữ liệu...",
+    "order_index": 1
+  },
+  {
+    "chapter_id": 2,
+    "title": "Các cấu trúc điều khiển",
+    "description": "Rẽ nhánh với if, else và switch; các vòng lặp for, while...",
+    "order_index": 2
+  },
+  {
+    "chapter_id": 3,
+    "title": "Dữ liệu kiểu mảng",
+    "description": "Khai báo mảng 1 chiều, 2 chiều, truy cập và duyệt phần tử...",
+    "order_index": 3
+  }
+]
+      </div>
+      <h3 style="margin-top: 16px;">🛡️ Cấu Hình Bảo Mật & Kết Nối</h3>
+      <div>
+        <span class="env-tag">JWT Secret: Enabled</span>
+        <span class="env-tag">DB Pool: MySQL2 Promise (10 conn)</span>
+        <span class="env-tag">Rate Limit: 300 req/15m (API)</span>
+        <span class="env-tag">AI Rate Limit: 20 req/m</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

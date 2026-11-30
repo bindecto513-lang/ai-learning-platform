@@ -13,8 +13,9 @@ export async function submitQuiz(req, res, next) {
       return res.status(400).json({ message: 'Dữ liệu nộp bài không hợp lệ' })
     }
 
+    const isPreview = Boolean(req.user?.role === 'admin')
     const lessons = await loadLessonSequence(req.user.id, normalizedChapterId)
-    if (!areAllLessonsCompleted(lessons)) {
+    if (!isPreview && !areAllLessonsCompleted(lessons)) {
       const firstIncomplete = lessons.find((lesson) => lesson.status !== 'completed')
       return res.status(403).json({
         message: firstIncomplete
@@ -40,9 +41,9 @@ export async function submitQuiz(req, res, next) {
     const score = Math.round((totalCorrect / totalQuestions) * 10000) / 100
 
     await pool.execute(
-      `INSERT INTO quiz_results (user_id, chapter_id, score, total_correct, total_questions)
-       VALUES (?, ?, ?, ?, ?)`,
-      [req.user.id, normalizedChapterId, score, totalCorrect, totalQuestions],
+      `INSERT INTO quiz_results (user_id, chapter_id, score, total_correct, total_questions, answers_detail)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [req.user.id, normalizedChapterId, score, totalCorrect, totalQuestions, JSON.stringify(answers)],
     )
 
     // Đạt từ 70% thì đánh dấu hoàn thành; không bao giờ hạ chương đã hoàn thành
@@ -80,12 +81,13 @@ export async function checkLessonQuiz(req, res, next) {
       return res.status(400).json({ message: 'Hãy chọn đáp án cho đúng 2 câu hỏi' })
     }
 
+    const isPreview = Boolean(req.user?.role === 'admin')
     const lessons = await loadLessonSequence(req.user.id, normalizedChapterId)
     const lessonIndex = findLessonIndex(lessons, normalizedLessonId)
     if (lessonIndex < 0) {
       return res.status(404).json({ message: 'Không tìm thấy bài học trong chương này' })
     }
-    if (!canAccessLesson(lessons, normalizedLessonId)) {
+    if (!isPreview && !canAccessLesson(lessons, normalizedLessonId)) {
       const prerequisite = lessons.slice(0, lessonIndex).find((lesson) => lesson.status !== 'completed')
       return res.status(409).json({
         message: `Hãy hoàn thành bài ${prerequisite.lesson_code} trước khi kiểm tra bài này`,
@@ -141,12 +143,15 @@ export async function history(req, res, next) {
   try {
     const [rows] = await pool.execute(
       `SELECT r.result_id, r.chapter_id, c.title, r.score, r.total_correct,
-              r.total_questions, r.completed_at
+              r.total_questions, r.answers_detail, r.completed_at
        FROM quiz_results r JOIN chapters c ON c.chapter_id = r.chapter_id
        WHERE r.user_id = ? ORDER BY r.completed_at DESC LIMIT 50`,
       [req.user.id],
     )
-    res.json(rows)
+    res.json(rows.map((row) => ({
+      ...row,
+      answers_detail: typeof row.answers_detail === 'string' ? JSON.parse(row.answers_detail) : row.answers_detail,
+    })))
   } catch (err) {
     next(err)
   }
