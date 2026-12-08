@@ -83,9 +83,10 @@ function QuestionOptions({ question, value, onChange, disabled }) {
 }
 
 export default function Lesson() {
-  const { previewUnlocked } = useAuth()
+  const { user, previewUnlocked } = useAuth()
   const { chapterId } = useParams()
   const normalizedChapterId = Number(chapterId)
+  const userId = user?.user_id ?? user?.id
   const [phase, setPhase] = useState('loading')
   const [chapter, setChapter] = useState(null)
   const [lessons, setLessons] = useState([])
@@ -152,7 +153,7 @@ export default function Lesson() {
     return () => {
       ignore = true
     }
-  }, [normalizedChapterId, attempt])
+  }, [normalizedChapterId, attempt, userId])
 
   const activeIndex = lessons.findIndex((lesson) => lesson.lesson_code === activeLessonCode)
   const activeLesson = activeIndex >= 0 ? lessons[activeIndex] : null
@@ -230,7 +231,6 @@ export default function Lesson() {
       return
     }
     setActiveLessonCode(lesson.lesson_code)
-    setVisited((current) => current.includes(lesson.lesson_code) ? current : [...current, lesson.lesson_code])
     setQuestions([])
     setQuizPhase('loading')
     setAnswers({})
