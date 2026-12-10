@@ -530,7 +530,7 @@ export default function Lesson() {
                 </nav>
 
                 <div className="lesson-ai" id="lesson-ai" hidden={!chatOpen}>
-                  <AskAI chapterId={chapter.chapter_id} />
+                  <AskAI chapterId={chapter.chapter_id} lessonId={activeLesson.lesson_id} />
                 </div>
               </div>
             )}

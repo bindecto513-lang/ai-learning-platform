@@ -8,6 +8,7 @@ import Register from './pages/Register.jsx'
 import ChapterList from './pages/ChapterList.jsx'
 import Quiz from './pages/Quiz.jsx'
 import Dashboard from './pages/Dashboard.jsx'
+import AiTutor from './pages/AiTutor.jsx'
 
 const Lesson = lazy(() => import('./pages/Lesson.jsx'))
 
@@ -39,6 +40,7 @@ export default function App() {
           />
           <Route path="/quiz/:chapterId" element={<Protected><Quiz /></Protected>} />
           <Route path="/dashboard" element={<Protected><Dashboard /></Protected>} />
+          <Route path="/ai-tutor" element={<Protected><AiTutor /></Protected>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>

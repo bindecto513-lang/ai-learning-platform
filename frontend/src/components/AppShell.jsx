@@ -17,8 +17,9 @@ import '../styles/app-shell.css';
 const LEARN_ITEMS = [
   { key: 'dashboard', icon: 'layout-dashboard', label: 'Dashboard', to: '/dashboard' },
   { key: 'learn', icon: 'book-open', label: 'Học C++', to: '/chapters' },
-  // Tạm: chưa có trang riêng, trỏ về danh sách chương (chọn chương → làm trắc nghiệm / hỏi AI).
+  // Tạm: chưa có trang riêng, trỏ về danh sách chương (chọn chương → làm trắc nghiệm).
   { key: 'quiz', icon: 'square-terminal', label: 'Trắc nghiệm', to: '/chapters' },
+  { key: 'ai', icon: 'sparkles', label: 'AI Tutor', to: '/ai-tutor' },
 ];
 
 const SIDEBAR_COLLAPSED_KEY = 'byte-cpp-sidebar-collapsed';
